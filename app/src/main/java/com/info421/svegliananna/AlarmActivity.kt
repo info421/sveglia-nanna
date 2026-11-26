@@ -40,7 +40,7 @@ class AlarmActivity : Activity() {
             finish()
         }, Ui.lp(this, 0, weight = 1f, topDp = 28))
 
-        root.addView(Ui.button(this, "Ancora 15 min", 28f, Ui.GREY) {
+        root.addView(Ui.button(this, "Ancora 10 min", 28f, Ui.GREY) {
             Sveglia.snooze(this)
             finish()
         }, Ui.lp(this, 110, topDp = 16))

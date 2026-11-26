@@ -9,7 +9,8 @@ import android.os.Build
 
 /** Stato e programmazione dell'unica sveglia temporanea dell'app. */
 object Sveglia {
-    const val STEP_MS = 15 * 60_000L
+    const val STEP_MIN = 10
+    const val STEP_MS = STEP_MIN * 60_000L
     const val ACTION_FIRE = "com.info421.svegliananna.FIRE"
     const val ACTION_STOP = "com.info421.svegliananna.STOP"
     const val ACTION_SNOOZE = "com.info421.svegliananna.SNOOZE"
@@ -38,7 +39,7 @@ object Sveglia {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
 
-    /** Programma la sveglia a base + count*15min. Ritorna false se manca il permesso. */
+    /** Programma la sveglia a base + count*10min. Ritorna false se manca il permesso. */
     fun program(c: Context, base: Long, count: Int): Boolean {
         if (count <= 0) {
             reset(c)
@@ -67,7 +68,7 @@ object Sveglia {
         c.getSystemService(NotificationManager::class.java).cancel(AlarmService.NOTIF_ID)
     }
 
-    /** Rimanda di 15 minuti da adesso. */
+    /** Rimanda di 10 minuti da adesso. */
     fun snooze(c: Context) {
         c.stopService(Intent(c, AlarmService::class.java))
         setRinging(c, false)

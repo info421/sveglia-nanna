@@ -78,7 +78,7 @@ class AlarmService : Service() {
             .setFullScreenIntent(full, true)
             .setContentIntent(full)
             .addAction(Notification.Action.Builder(null as Icon?, "FINE SVEGLIA", stop).build())
-            .addAction(Notification.Action.Builder(null as Icon?, "ANCORA 15 MIN", snooze).build())
+            .addAction(Notification.Action.Builder(null as Icon?, "ANCORA 10 MIN", snooze).build())
             .build()
     }
 

@@ -36,7 +36,7 @@ class MainActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         val root = Ui.column(this)
-        root.addView(Ui.text(this, "Sveglia Nanna", 18f, Ui.MUTED), Ui.lp(this, -1))
+        root.addView(Ui.text(this, "Sveglia Mamma", 18f, Ui.MUTED), Ui.lp(this, -1))
         big = Ui.text(this, "", 46f, Ui.TEXT, bold = true)
         root.addView(big, Ui.lp(this, -1, topDp = 8))
         at = Ui.text(this, "", 24f, Ui.TEXT)
@@ -50,8 +50,8 @@ class MainActivity : Activity() {
         }
         root.addView(warn, Ui.lp(this, -1, topDp = 8))
 
-        root.addView(Ui.button(this, "+15 MIN", 54f, Ui.BLUE) { plus() }, Ui.lp(this, 0, weight = 1f, topDp = 16))
-        root.addView(Ui.button(this, "−15 min", 28f, Ui.GREY) { minus() }, Ui.lp(this, 90, topDp = 14))
+        root.addView(Ui.button(this, "+10 MIN", 54f, Ui.BLUE) { plus() }, Ui.lp(this, 0, weight = 1f, topDp = 16))
+        root.addView(Ui.button(this, "−10 min", 28f, Ui.GREY) { minus() }, Ui.lp(this, 90, topDp = 14))
         root.addView(Ui.button(this, "FINE SVEGLIA\nazzera tutto", 28f, Ui.RED) { resetAll() }, Ui.lp(this, 120, topDp = 14))
 
         setContentView(root)
@@ -136,12 +136,12 @@ class MainActivity : Activity() {
         }
         if (n == 0) {
             big.text = "Nessuna sveglia"
-            at.text = "Ogni tocco su +15 = 15 minuti"
+            at.text = "Ogni tocco su +10 = 10 minuti"
             left.text = ""
             return
         }
         val alarm = Sveglia.alarmAt(this)
-        big.text = Ui.duration(n * 15)
+        big.text = Ui.duration(n * Sveglia.STEP_MIN)
         at.text = "Suona alle " + Ui.hhmm(alarm)
         left.text = "Mancano " + Ui.countdown(alarm - System.currentTimeMillis())
     }
